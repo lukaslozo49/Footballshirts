@@ -1,0 +1,82 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+// Example product data (replace with your own)
+const products = [
+  {
+    id: 1,
+    name: "Replica Home Shirt 24/25",
+    price: 25,
+    image: "https://via.placeholder.com/300x300.png?text=Home+Shirt",
+    description: "⚠️ Replica / Unlicensed product. High-quality replica with tags. Shipping 10–20 days.",
+  },
+  {
+    id: 2,
+    name: "Replica Away Shirt 24/25",
+    price: 28,
+    image: "https://via.placeholder.com/300x300.png?text=Away+Shirt",
+    description: "⚠️ Replica / Unlicensed product. High-quality replica with tags. Shipping 10–20 days.",
+  },
+];
+
+export default function Storefront() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      {/* Header */}
+      <header className="text-center mb-10">
+        <h1 className="text-4xl font-bold mb-2">Replica Football Shirts</h1>
+        <p className="text-gray-600">High-quality replicas. ⚠️ Not official products.</p>
+      </header>
+
+      {/* Product Grid */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {products.map((product) => (
+          <Card
+            key={product.id}
+            className="shadow-md hover:shadow-xl transition cursor-pointer"
+            onClick={() => setSelected(product)}
+          >
+            <CardContent className="p-4">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="rounded-xl mb-4"
+              />
+              <h2 className="text-xl font-semibold mb-2">{product.name}</h2>
+              <p className="text-lg font-bold">€{product.price}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Product Modal */}
+      {selected && (
+        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-6">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl">
+            <img
+              src={selected.image}
+              alt={selected.name}
+              className="rounded-xl mb-4"
+            />
+            <h2 className="text-2xl font-bold mb-2">{selected.name}</h2>
+            <p className="mb-4">{selected.description}</p>
+            <p className="text-lg font-bold mb-6">€{selected.price}</p>
+            <div className="flex gap-4">
+              <Button className="w-full" onClick={() => window.location.href = "mailto:youremail@example.com?subject=Order: " + selected.name}>Order by Email</Button>
+              <Button variant="outline" className="w-full" onClick={() => setSelected(null)}>Close</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Footer */}
+      <footer className="mt-16 text-center text-gray-500">
+        <p>⚠️ Disclaimer: These are replicas, not official licensed products.</p>
+        <p>Contact: youremail@example.com</p>
+      </footer>
+    </div>
+  );
+}
